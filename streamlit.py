@@ -22,8 +22,9 @@ TEMA = {  # warna utama dashboard (sidebar, header, tabel, judul); warna kategor
     "Maroon": ["#9B2C48","#912843","#84233C","#A8385A","#BE4D6E","#B23A5A","#C9557A","#DB7C98","#EBA9BC","#F5CFDA","#FBE3EA","#FDECF1","#FFF5F8","#9B2C48","#6E1F33","#D9668A","#F6C667","#F3F4F6","rgba(178,58,90","rgba(201,85,122","rgba(246,198,103","rgba(155,44,72"],
 }
 TEMA_DEF = "Maroon"
-if st.session_state.get("tema") not in TEMA: st.session_state["tema"] = TEMA_DEF
+st.session_state["tema"] = "Biru Navy"   # warna identitas tetap biru navy (pilihan tema dihapus)
 _TM = dict(zip(KEYS, TEMA[st.session_state["tema"]]))
+_TM["#E9EEF5"] = "#F3F4F6"   # latar abu-abu muda netral
 def themed(x): return re.sub("|".join(re.escape(k) for k in KEYS), lambda m: _TM[m.group(0).upper() if m.group(0).startswith("#") else m.group(0)], x, flags=re.I)
 NAVY, BLUE, SKY = _TM["#0B3B75"], _TM["#2563EB"], _TM["#60A5FA"]
 DNC = "#4F46E5"  # warna status "di bawah BKB" (tetap, tidak ikut tema)
@@ -93,6 +94,9 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 .st-key-topnav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow)}
 .st-key-topnav [data-testid="stBaseButton-primary"],.st-key-topnav [data-testid="stBaseButton-secondary"]{padding:.55rem .8rem;min-height:42px;border-radius:8px;white-space:normal;line-height:1.25}
 .st-key-topnav [data-testid="stBaseButton-secondary"]{border:1px solid #D5DBE3}
+.st-key-topnav button{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+.st-key-topnav button>div,.st-key-topnav button [data-testid="stMarkdownContainer"]{width:100%;display:flex;justify-content:center}
+.st-key-topnav button p{margin:0!important;text-align:center!important;width:100%}
 .st-key-topnav [data-testid="stBaseButton-secondary"]:hover{border-color:#0B3B75;color:#0B3B75}
 .tn-brand{display:flex;align-items:center;gap:12px}.tn-brand .ic{flex:0 0 38px;height:38px;border-radius:8px;background:#0B3B75;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
 .tn-brand .t{font-size:18px;font-weight:800;letter-spacing:3px;color:var(--ink);line-height:1.2}.tn-brand .s{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.4}
@@ -449,7 +453,6 @@ with pop:
     else:
         tpl = pd.DataFrame({"Periode": pd.Series([None] * 8, dtype="object"), "Fase": pd.Series([1.0] * 8, dtype="float"), "Produksi": pd.Series([None] * 8, dtype="float"), **{c: pd.Series([None] * 8, dtype="float") for c in CAT}})
         raw = st.data_editor(tpl, num_rows="dynamic", key="manual")
-    st.selectbox("Tema warna", list(TEMA), key="tema")
 
 # ================================================================= data & perhitungan (dipakai semua halaman)
 df = None; errs, warns = [], []
