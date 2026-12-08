@@ -41,7 +41,7 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 .stApp{background:#E9EEF5}
 #MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"]{visibility:hidden;height:0}
 [data-testid="stHeader"]{background:transparent;height:0}
-.block-container{padding:1.6rem 2.4rem 3rem;max-width:100%!important;width:100%}
+.block-container{padding:2.6rem 2.6rem 3rem;max-width:100%!important;width:100%}
 @media (max-width:900px){.block-container{padding:1rem 1rem 2rem}}
 [data-testid="stVerticalBlock"]{gap:1.1rem}
 [data-testid="stHorizontalBlock"]{gap:1.1rem}
@@ -62,7 +62,8 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 [data-testid="stSegmentedControl"] button p{font-size:12.5px!important}
  
 /* ---------- sidebar */
-[data-testid="stSidebar"]{background:#0B3B75;border-right:0;min-width:248px!important;max-width:248px!important}
+[data-testid="stSidebar"],[data-testid="stSidebar"]>div,[data-testid="stSidebarContent"]{background:#0B3B75!important}
+[data-testid="stSidebar"]{border-right:0;min-width:248px!important;max-width:248px!important}
 [data-testid="stSidebar"] *{color:#E0ECFF}
 [data-testid="stSidebar"] div[role="radiogroup"]{gap:4px;width:100%;display:flex;flex-direction:column;align-items:stretch}
 [data-testid="stSidebar"] [data-testid="stRadioOption"]{width:100%!important;box-sizing:border-box;margin:0!important}
@@ -86,22 +87,28 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 .sb-foot b{color:#fff!important}
  
 /* ---------- header halaman */
-.st-key-hdr{background:#0B3B75;border-radius:12px;padding:16px 22px 16px 24px;box-shadow:var(--shadow)}
+.st-key-hdr{background:#0B3B75;border-radius:12px;padding:24px 28px;box-shadow:var(--shadow);margin-top:6px}
+.st-key-topnav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow)}
+.st-key-topnav [data-testid="stBaseButton-primary"],.st-key-topnav [data-testid="stBaseButton-secondary"]{padding:.55rem .8rem;min-height:42px;border-radius:8px;white-space:normal;line-height:1.25}
+.st-key-topnav [data-testid="stBaseButton-secondary"]{border:1px solid #D5DBE3}
+.st-key-topnav [data-testid="stBaseButton-secondary"]:hover{border-color:#0B3B75;color:#0B3B75}
+.tn-brand{display:flex;align-items:center;gap:12px}.tn-brand .ic{flex:0 0 38px;height:38px;border-radius:8px;background:#0B3B75;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.tn-brand .t{font-size:18px;font-weight:800;letter-spacing:3px;color:var(--ink);line-height:1.2}.tn-brand .s{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.4}
 .st-key-hdr [data-testid="stWidgetLabel"] *{color:#E0ECFF!important;font-size:11.5px!important;font-weight:600!important}
 .st-key-hdr [data-baseweb="select"]>div{min-height:36px;border-radius:7px!important}
 .st-key-hdr [data-testid="stBaseButton-secondary"]{background:#fff;border:0;font-weight:600}
 .st-key-hdr [data-baseweb="input"]>div{border-radius:7px!important}
-.ht{font-size:24px;font-weight:700;color:#fff;letter-spacing:.1px;line-height:1.2}.hs{font-size:12.5px;color:#E0ECFF;margin-top:4px;opacity:.9}
+.ht{font-size:26px;font-weight:700;color:#fff;letter-spacing:.1px;line-height:1.3}.hs{font-size:13.5px;color:#E0ECFF;margin-top:6px;line-height:1.5;opacity:.92}
  
 /* ---------- judul bagian */
-.sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .sec .no{font-size:12px;font-weight:700;color:#0B3B75;letter-spacing:.5px}
 .sec .tt{font-size:16.5px;font-weight:700;color:var(--ink)}
 .sec .sub2{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:auto}
  
 /* ---------- kartu KPI */
 .kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-@media (max-width:1300px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1050px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:800px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 10px;box-shadow:var(--shadow);border-top:3px solid var(--c)}
 .kc .kt{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.5px;text-transform:uppercase;min-height:30px;line-height:1.35}
@@ -136,10 +143,10 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 .b-ok{background:#E7F6EC;color:#15803D}.b-up{background:#FDECEF;color:#BE123C}.b-dn{background:#ECEEFD;color:#3730A3}.b-x{background:#F1F5F9;color:#64748B}
  
 /* ---------- panduan, rekomendasi, kamus */
-.hero{background:#0B3B75;border-radius:14px;padding:36px 40px;color:#fff;box-shadow:var(--shadow)}
+.hero{background:#0B3B75;border-radius:14px;padding:40px 44px;margin:6px 0 10px;color:#fff;box-shadow:var(--shadow)}
 .hero .sub{letter-spacing:2px;font-size:11.5px;color:#E0ECFF;font-weight:600;opacity:.85}
 .hero h1{font-size:40px;letter-spacing:6px;margin:6px 0 0;color:#fff!important;font-weight:800;padding:0!important}
-.hero .tag{font-size:17px;margin-top:12px;font-weight:600;color:#fff}.hero p{max-width:780px;color:#E0ECFF;margin-top:8px;line-height:1.65;font-size:14px}
+.hero .tag{font-size:18px;margin-top:14px;font-weight:600;color:#fff;line-height:1.4}.hero p{max-width:820px;color:#E0ECFF;margin-top:10px;line-height:1.7;font-size:14.5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);height:100%;box-sizing:border-box}
 .card h4{margin:0 0 6px;color:var(--ink);font-size:14.5px;font-weight:700;padding:0!important}.card p{margin:0;color:var(--txt);font-size:13px;line-height:1.6}
@@ -211,6 +218,7 @@ REKO = {"Paham SOP kurang": "Sosialisasikan ulang SOP dan pasang ringkasan SOP d
         "Pembersihan jarang": "Buat jadwal kebersihan harian untuk mesin dan area kerja.",
         "Debu & kotoran": "Bersihkan mesin dan jalur kawat secara rutin dari debu dan kotoran."}
 FB_OWNER = {"Man": "supervisor produksi", "Machine": "bagian maintenance", "Material": "bagian pembelian dan gudang", "Method": "supervisor produksi dan QC", "Measurement": "bagian QC", "Environment": "supervisor produksi dan bagian umum"}
+FB_LABEL = {"Man": "Man (Manusia)", "Machine": "Machine (Mesin)", "Material": "Material", "Method": "Method (Metode)", "Measurement": "Measurement (Pengukuran)", "Environment": "Mother Nature (Lingkungan)"}
 FB_ICON = {"Man": "👷", "Machine": "⚙️", "Material": "🧵", "Method": "📋", "Measurement": "📏", "Environment": "🏭"}
  
 def fm(v, d=0): return f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -357,16 +365,16 @@ def fishbone_fig(problem, causes):
     for i, cat in enumerate(FB_CAT):
         xj = joints[i % 3]; sgn = 1 if i < 3 else -1; xt = xj - DX
         shapes.append(dict(type="line", x0=xt, y0=sgn * H_, x1=xj, y1=0, line=LN))
-        ann.append(dict(x=xt, y=sgn * (H_ + 0.5), text=f"<b>{cat}</b>", showarrow=False, font=dict(size=13, color="#fff"), bgcolor=pal[i], borderpad=6))
+        ann.append(dict(x=xt, y=sgn * (H_ + 0.5), text=f"<b>{FB_LABEL[cat]}</b>", showarrow=False, font=dict(size=13, color="#fff"), bgcolor=pal[i], borderpad=6))
         items = [c for c in causes.get(cat, []) if c.strip()]; m = len(items)
         if not m: continue
-        fs = 12 if m <= 5 else 11 if m <= 7 else 10
+        fs = 13 if m <= 5 else 11.5 if m <= 7 else 10.5
         for k, txt in enumerate(items):
             yk = H_ * 0.92 * ((m - k) if sgn > 0 else -(k + 1)) / (m + 1)
             xb = xj - DX * abs(yk) / H_
             shapes.append(dict(type="line", x0=xb - 0.45, y0=yk, x1=xb, y1=yk, line=TW))
             ann.append(dict(x=xb - 0.5, y=yk, text=txt.strip(), showarrow=False, xanchor="right", font=dict(size=fs, color=INK)))
-    f.update_layout(shapes=shapes, annotations=ann, height=580, showlegend=False, margin=dict(l=10, r=10, t=50, b=10), title=dict(text="Diagram Fishbone (Sebab-Akibat)"),
+    f.update_layout(shapes=shapes, annotations=ann, height=640, showlegend=False, margin=dict(l=10, r=10, t=55, b=15), title=dict(text="Diagram Fishbone 6M · penyebab cacat paku L10 (hasil wawancara)"),
                     xaxis=dict(range=[-1.8, 15.0], visible=False, fixedrange=True), yaxis=dict(range=[-H_ - 1.0, H_ + 1.0], visible=False, fixedrange=True))
     return f
  
@@ -416,9 +424,15 @@ PAGES = ["Panduan Penggunaan", "Monitoring Kualitas", "Analisis & Evaluasi"]
 P_GUIDE, P_SUM, P_CAUSE = PAGES
 st.session_state.setdefault("page", PAGES[0])
 if st.session_state["page"] not in PAGES: st.session_state["page"] = PAGES[0]
-st.sidebar.markdown('<div class="sb-logo"><div class="ic">W</div><div><div class="t">WIREQ</div><div class="s">WIRE QUALITY MONITORING SYSTEM</div></div></div><div class="sb-h">MENU</div>', unsafe_allow_html=True)
-page = st.sidebar.radio("Navigasi", PAGES, key="page", label_visibility="collapsed")
-with st.sidebar.expander("Pengaturan data & tampilan", expanded=False):
+page = st.session_state["page"]
+# bar navigasi utama (selalu tampil di bagian atas, menu di sebelah kanan; tidak bergantung pada sidebar)
+with st.container(key="topnav"):
+    nb = st.columns([1.5, 1, 1, 1], vertical_alignment="center")
+    nb[0].markdown('<div class="tn-brand"><span class="ic">W</span><div><div class="t">WIREQ</div><div class="s">Wire Quality Monitoring System</div></div></div>', unsafe_allow_html=True)
+    for i_, pg_ in enumerate(PAGES):
+        nb[i_ + 1].button(pg_, key=f"nav_{i_}", type="primary" if pg_ == page else "secondary", width="stretch", on_click=lambda pg_=pg_: st.session_state.update(page=pg_))
+st.sidebar.markdown('<div class="sb-logo"><div class="ic">W</div><div><div class="t">WIREQ</div><div class="s">WIRE QUALITY MONITORING SYSTEM</div></div></div><div class="sb-h">PENGATURAN</div>', unsafe_allow_html=True)
+with st.sidebar.expander("Sumber data & tema warna", expanded=False):
     src = st.radio("Sumber", ["Data paku L10 (notebook)", "Upload Excel / CSV", "Input manual"], key="src")
     unit = st.radio("Satuan produksi & cacat", ["kg (164,2 biji/kg)", "biji / unit"], index=0 if src.startswith("Data") else 1, key="u" + src)
     raw = None
@@ -440,7 +454,7 @@ df = None; errs, warns = [], []
 if raw is not None: df, errs, warns = normalize(raw)
 if df is None:
     for e in errs: st.error(e)
-    if raw is None: st.info("Pilih atau unggah data di panel **Pengaturan data & tampilan** (sidebar).")
+    if raw is None: st.info("Pilih atau unggah data di panel **Sumber data & tema warna** (sidebar).")
     st.stop()
 for w in warns: st.warning(w)
 f = FAKTOR if unit.startswith("kg") else 1.0; uni = "kg" if unit.startswith("kg") else "unit"; ubj = "biji" if uni == "kg" else "unit"
@@ -470,7 +484,7 @@ st.sidebar.markdown(f'<div class="sb-foot"><b>{len(df)}</b> bulan data ({df.Peri
  
 if page == P_SUM:
     with st.container(key="hdr"):
-        h = st.columns([2.8, .8, 1, 1.15, .6], vertical_alignment="bottom")
+        h = st.columns([3.2, .8, 1, 1.15, .6], vertical_alignment="bottom")
         h[0].markdown('<div class="ht">Monitoring Kualitas</div><div class="hs">Status kendali, grafik MP Chart, DPMO, dan level sigma paku L10</div>', unsafe_allow_html=True)
         yr = h[1].selectbox("Tahun", years, **wk("f_yr", DEF["f_yr"]))
         mo = h[2].selectbox("Bulan", range(12), format_func=lambda i: MON[i], **wk("f_mo", DEF["f_mo"]))
@@ -616,14 +630,6 @@ elif page == P_CAUSE:
         fc.update_layout(title="Rata-rata proporsi cacat per jenis: Fase I vs Fase II (%)", height=330, margin=dict(l=45, r=15, t=55, b=45), barmode="group", bargap=.3,
                          legend=dict(orientation="h", y=1.02, x=1, xanchor="right", yanchor="bottom"), yaxis=dict(ticksuffix="%"))
         st.plotly_chart(fc, width="stretch", theme=None)
-    hm = go.Figure(go.Heatmap(z=pm.T.values, x=df.Label, y=[f"{c} " for c in CAT], colorscale=[[0, "#F8FAFC"], [.25, "#FDE68A"], [.6, "#F97316"], [1, "#B91C1C"]], xgap=2, ygap=2,
-                              colorbar=dict(title="%", thickness=10),
-                              hovertemplate="%{x} · %{y}: %{z:.4f}%<extra></extra>"))
-    if len(n2): hm.add_vline(x=len(df) - len(n2) - 0.5, line=dict(color=NAVY, width=2, dash="dot"))
-    hm.update_layout(title="Proporsi cacat per jenis per bulan (p̂ᵢⱼ, %)", height=290, margin=dict(l=50, r=10, t=45, b=60), xaxis=dict(type="category", tickangle=-60, tickfont=dict(size=10)))
-    st.plotly_chart(hm, width="stretch", theme=None)
-    H('<div class="ez"><b class="lb">Cara membaca:</b> Makin gelap kotaknya, makin besar persentase cacat jenis itu pada bulan tersebut. Garis putus-putus memisahkan Fase I dan Fase II.</div>')
- 
     it = []
     if top2: it.append(ins("Jenis cacat", ORANGE, bold(f"**{top2[0]}** dan **{top2[1]}** menyumbang **{fm(top_all[top2].sum() / top_all.sum() * 100, 1)}%** dari seluruh cacat.")))
     if mach_first: it.append(ins("Prioritas", BLUE, bold("Cacat terbanyak ada di bagian kepala/ujung paku yang dibentuk mesin, jadi kelompok **Machine** dan **Man** diprioritaskan.")))
@@ -634,14 +640,14 @@ elif page == P_CAUSE:
     H('<div class="tcap" style="padding:6px 0 0;background:transparent">Temuan utama</div><div class="igrid">' + "".join(it) + "</div>")
  
     sec("B. Diagram fishbone (sebab-akibat)", "hasil wawancara, dapat diubah")
-    with st.expander("Isi penyebab per kategori (6M), satu penyebab per baris", expanded=False):
-        for row in (FB_CAT[:3], FB_CAT[3:]):
-            cols = st.columns(3)
-            for col_, c_ in zip(cols, row): col_.text_area(c_, height=120, placeholder="Satu penyebab per baris", **wk(f"fb_{c_}", "\n".join(FB_DEF[c_])))
     causes = causes_now()
     st.plotly_chart(fishbone_fig(problem, causes), width="stretch", theme=None, config={"displaylogo": False, "toImageButtonOptions": {"filename": "fishbone_wireq", "scale": 2}})
     H('<div class="ez"><b class="lb">Cara membaca:</b> Diagram dibaca dari kanan ke kiri: kotak di kanan adalah masalahnya, dan setiap tulang berisi kemungkinan penyebab dari satu kelompok (manusia, mesin, bahan, cara kerja, pengukuran, lingkungan). Penyebab ini hasil wawancara dan berlaku untuk proses secara umum, bukan per bulan.</div>')
  
+    with st.expander("Ubah isi penyebab per kategori 6M (satu penyebab per baris)", expanded=False):
+        for row in (FB_CAT[:3], FB_CAT[3:]):
+            cols = st.columns(3)
+            for col_, c_ in zip(cols, row): col_.text_area(FB_LABEL[c_], height=120, placeholder="Satu penyebab per baris", **wk(f"fb_{c_}", "\n".join(FB_DEF[c_])))
     fbt = pd.DataFrame([(c_, x) for c_ in FB_CAT for x in causes[c_]], columns=["Kategori", "Penyebab"])
     if len(fbt): st.download_button("Unduh daftar penyebab (CSV)", fbt.to_csv(index=False).encode("utf-8"), "wireq_fishbone.csv", "text/csv")
  
@@ -652,9 +658,18 @@ elif page == P_CAUSE:
     for c_ in order:
         if not causes[c_]: continue
         items = "".join(f"<li>{REKO.get(x, f'Cari solusi untuk “{x}” bersama {FB_OWNER[c_]}.')}</li>" for x in causes[c_])
-        cards_.append(f'<div class="rk" style="--c:{pal_[c_]}"><h4>{c_}' + (' <span class="pri">PRIORITAS</span>' if c_ in pri else "") + f'</h4><ul>{items}</ul><div class="who">Penanggung jawab: {FB_OWNER[c_]}</div></div>')
+        cards_.append(f'<div class="rk" style="--c:{pal_[c_]}"><h4>{FB_LABEL[c_]}' + (' <span class="pri">PRIORITAS</span>' if c_ in pri else "") + f'</h4><ul>{items}</ul><div class="who">Penanggung jawab: {FB_OWNER[c_]}</div></div>')
     if cards_: H('<div class="grid" style="grid-template-columns:repeat(3,1fr)">' + "".join(cards_) + "</div>")
     else: st.info("Isi penyebab pada diagram fishbone untuk melihat rekomendasi.")
+    sec("D. Informasi pendukung", "klik judul untuk membuka")
+    with st.expander("Pola cacat per jenis per bulan (peta warna)"):
+        hm = go.Figure(go.Heatmap(z=pm.T.values, x=df.Label, y=[f"{c} " for c in CAT], colorscale=[[0, "#F8FAFC"], [.25, "#FDE68A"], [.6, "#F97316"], [1, "#B91C1C"]], xgap=2, ygap=2,
+                                  colorbar=dict(title="%", thickness=10),
+                                  hovertemplate="%{x} · %{y}: %{z:.4f}%<extra></extra>"))
+        if len(n2): hm.add_vline(x=len(df) - len(n2) - 0.5, line=dict(color=NAVY, width=2, dash="dot"))
+        hm.update_layout(title="Proporsi cacat per jenis per bulan (p̂ᵢⱼ, %)", height=290, margin=dict(l=50, r=10, t=45, b=60), xaxis=dict(type="category", tickangle=-60, tickfont=dict(size=10)))
+        st.plotly_chart(hm, width="stretch", theme=None)
+        H('<div class="ez"><b class="lb">Cara membaca:</b> Makin gelap kotaknya, makin besar persentase cacat jenis itu pada bulan tersebut. Garis putus-putus memisahkan Fase I dan Fase II.</div>')
  
 # ================================================================= HALAMAN PANDUAN PENGGUNAAN (halaman pembuka)
 else:
@@ -670,11 +685,11 @@ else:
         ("Mengukur kemampuan proses", "Menilai seberapa baik proses produksi dengan DPMO (cacat per sejuta peluang) dan level sigma."),
         ("Menemukan penyebab cacat", "Memetakan penyebab cacat dengan diagram fishbone sebagai dasar perbaikan bersama QC.")]) + "</div>")
  
-    sec("B. Cara penggunaan", "menu utama ada di sidebar kiri")
+    sec("B. Cara penggunaan", "menu utama ada di kanan atas")
     H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + "".join(card(f'<span class="no">LANGKAH {i}</span><br>{t}', p, "step") for i, (t, p) in enumerate([
-        ("Siapkan data", "Data paku L10 sudah termuat. Untuk memakai data lain, buka Pengaturan data & tampilan di sidebar."),
-        ("Buka Monitoring Kualitas", "Pilih tahun dan bulan di bagian atas, lalu baca status, grafik MP Chart, DPMO, dan level sigma."),
-        ("Buka Analisis & Evaluasi", "Lihat jenis cacat yang paling banyak, diagram fishbone, dan rekomendasi perbaikan."),
+        ("Siapkan data", "Data paku L10 sudah termuat. Untuk memakai data lain, buka panel Sumber data & tema warna di sidebar kiri."),
+        ("Buka Monitoring Kualitas", "Klik menu Monitoring Kualitas di kanan atas. Pilih tahun dan bulan di bagian atas, lalu baca status, grafik MP Chart, DPMO, dan level sigma."),
+        ("Buka Analisis & Evaluasi", "Klik menu Analisis & Evaluasi di kanan atas. Lihat jenis cacat yang paling banyak, diagram fishbone, dan rekomendasi perbaikan."),
         ("Tindak lanjuti", "Bahas rekomendasi bersama QC dan bagian produksi, lalu pantau lagi hasilnya bulan berikutnya.")], 1)) + "</div>")
  
     sec("C. Tahapan analisis")
@@ -686,7 +701,7 @@ else:
     with st.expander("Format data untuk unggah Excel/CSV atau input manual"):
         H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + "".join(card(t, p) for t, p in [
             ("Data bawaan", f"Data produksi dan cacat paku L10 ({len(df)} bulan) sudah termuat otomatis. Satuan kg dikonversi ke biji (164,2 biji per kg)."),
-            ("Unggah Excel / CSV", "Buka Pengaturan data & tampilan, pilih Upload Excel / CSV. Kolom yang dibutuhkan: Periode, Produksi, KTC, K-, UC, BC, dan Fase (1 atau 2, opsional)."),
+            ("Unggah Excel / CSV", "Buka Sumber data & tema warna, pilih Upload Excel / CSV. Kolom yang dibutuhkan: Periode, Produksi, KTC, K-, UC, BC, dan Fase (1 atau 2, opsional)."),
             ("Input manual", "Pilih Input manual, lalu isi tabel langsung di sidebar. Fase I minimal berisi 6 bulan data.")]) + "</div>")
     with st.expander("Penjelasan Fase I, Fase II, dan ukuran sampel"):
         H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + "".join(card(t, p) for t, p in [
