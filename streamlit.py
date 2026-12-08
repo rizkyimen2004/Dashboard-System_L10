@@ -91,6 +91,8 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 
 /* ---------- header halaman */
 .st-key-hdr{background:#0B3B75;border-radius:12px;padding:24px 28px;box-shadow:var(--shadow);margin-top:6px}
+.st-key-manualbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.mb-h{font-size:16px;font-weight:700;color:var(--ink)}.mb-s{font-size:13px;color:var(--txt);line-height:1.6;margin-top:4px}
 .st-key-topnav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow)}
 .st-key-topnav [data-testid="stBaseButton-primary"],.st-key-topnav [data-testid="stBaseButton-secondary"]{padding:.55rem .8rem;min-height:42px;border-radius:8px;white-space:normal;line-height:1.25}
 .st-key-topnav [data-testid="stBaseButton-secondary"]{border:1px solid #D5DBE3}
@@ -451,14 +453,31 @@ with pop:
             try: raw = pd.read_csv(up) if up.name.lower().endswith(".csv") else pd.read_excel(up)
             except Exception as e: st.error(f"File tidak dapat dibaca: {e}")
     else:
-        tpl = pd.DataFrame({"Periode": pd.Series([None] * 8, dtype="object"), "Fase": pd.Series([1.0] * 8, dtype="float"), "Produksi": pd.Series([None] * 8, dtype="float"), **{c: pd.Series([None] * 8, dtype="float") for c in CAT}})
-        raw = st.data_editor(tpl, num_rows="dynamic", key="manual")
+        st.caption("Tabel input manual tampil lebar di bagian atas halaman.")
+
+# tabel input manual: ditampilkan lebar di area utama supaya semua kolom terlihat
+if src == "Input manual":
+    with st.container(key="manualbox"):
+        H('<div class="mb-h">Input data manual</div><div class="mb-s">Isi satu baris per bulan. Periode ditulis seperti <b>Jan 2024</b>; Fase diisi 1 atau 2; '
+          'Produksi dan jumlah cacat (KTC, K-, UC, BC) diisi angka sesuai satuan yang dipilih di Pengaturan. Tambah baris lewat baris kosong paling bawah. Fase I minimal 6 bulan.</div>')
+        tpl = pd.DataFrame({"Periode": [""] * 8, "Fase": pd.Series([1] * 8, dtype="Int64"), "Produksi": [""] * 8, **{c: [""] * 8 for c in CAT}})
+        cfg = {"Periode": st.column_config.TextColumn("Periode", help="Contoh: Jan 2024", width="medium"),
+               "Fase": st.column_config.SelectboxColumn("Fase", options=[1, 2], help="1 = Fase I, 2 = Fase II", width="small"),
+               "Produksi": st.column_config.TextColumn("Produksi", help="Jumlah produksi (angka)"),
+               **{c: st.column_config.TextColumn(c, help=f"Jumlah cacat {CAT_NAME[c]} (angka)") for c in CAT}}
+        raw = st.data_editor(tpl, num_rows="dynamic", key="manual", column_config=cfg, width="stretch", height=360, hide_index=True)
+        def _num(x):   # angka ketikan pengguna: "1.142.605" atau "1234,5" -> angka
+            x = str(x).strip()
+            if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", x): x = x.replace(".", "")
+            return x.replace(",", ".")
+        raw = raw.assign(**{c: raw[c].map(_num) for c in ["Produksi"] + CAT})
 
 # ================================================================= data & perhitungan (dipakai semua halaman)
 df = None; errs, warns = [], []
 if raw is not None: df, errs, warns = normalize(raw)
 if df is None:
     for e in errs: st.error(e)
+    if src == "Input manual": st.info("Isi tabel di atas. Hasil analisis akan muncul otomatis setelah data Fase I minimal 6 bulan terisi lengkap.")
     if raw is None: st.info("Pilih atau unggah data lewat tombol **Pengaturan** di kanan atas.")
     st.stop()
 for w in warns: st.warning(w)
@@ -636,7 +655,7 @@ else:
     H('<div class="hero"><div class="sub">PT SURABAYA WIRE · PAKU KAWAT BAJA L10</div><h1>WIREQ</h1>'
       '<div class="tag">Wire Quality Monitoring System</div>'
       f'<p>Dashboard untuk memantau kualitas produksi paku L10: apakah tingkat cacat setiap bulan masih wajar, seberapa baik kemampuan proses, '
-      f'dan penyebab cacat apa yang perlu diperbaiki. Data yang sedang dipakai: {len(df)} bulan ({df.Periode.iloc[0]} – {df.Periode.iloc[-1]}).</p></div>')
+      'dan penyebab cacat apa yang perlu diperbaiki.</p></div>')
     st.button("Mulai analisis  →", type="primary", on_click=lambda: st.session_state.update(page=P_SUM))
 
     sec("A. Tujuan dashboard")
