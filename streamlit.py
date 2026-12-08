@@ -41,7 +41,9 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
 .stApp{background:#E9EEF5}
 #MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"]{visibility:hidden;height:0}
 [data-testid="stHeader"]{background:transparent;height:0}
-.block-container{padding:2.6rem 2.4rem 3rem!important;max-width:1280px!important;width:100%;margin-left:auto!important;margin-right:auto!important}
+[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"]{display:none!important}
+[data-testid="stPopoverBody"]{min-width:340px}
+.block-container{padding:1.4rem 2.4rem 3rem!important;max-width:1280px!important;width:100%;margin-left:auto!important;margin-right:auto!important}
 @media (max-width:900px){.block-container{padding:1rem 1rem 2rem}}
 [data-testid="stVerticalBlock"]{gap:1.1rem}
 [data-testid="stHorizontalBlock"]{gap:1.1rem}
@@ -427,12 +429,12 @@ if st.session_state["page"] not in PAGES: st.session_state["page"] = PAGES[0]
 page = st.session_state["page"]
 # bar navigasi utama (selalu tampil di bagian atas, menu di sebelah kanan; tidak bergantung pada sidebar)
 with st.container(key="topnav"):
-    nb = st.columns([1.5, 1, 1, 1], vertical_alignment="center")
+    nb = st.columns([1.35, 1, 1, 1, .62], vertical_alignment="center")
     nb[0].markdown('<div class="tn-brand"><span class="ic">W</span><div><div class="t">WIREQ</div><div class="s">Wire Quality Monitoring System</div></div></div>', unsafe_allow_html=True)
     for i_, pg_ in enumerate(PAGES):
         nb[i_ + 1].button(pg_, key=f"nav_{i_}", type="primary" if pg_ == page else "secondary", width="stretch", on_click=lambda pg_=pg_: st.session_state.update(page=pg_))
-st.sidebar.markdown('<div class="sb-logo"><div class="ic">W</div><div><div class="t">WIREQ</div><div class="s">WIRE QUALITY MONITORING SYSTEM</div></div></div><div class="sb-h">PENGATURAN</div>', unsafe_allow_html=True)
-with st.sidebar.expander("Sumber data & tema warna", expanded=False):
+    pop = nb[4].popover("Pengaturan", width="stretch")   # sumber data & tema (tanpa sidebar)
+with pop:
     src = st.radio("Sumber", ["Data paku L10 (notebook)", "Upload Excel / CSV", "Input manual"], key="src")
     unit = st.radio("Satuan produksi & cacat", ["kg (164,2 biji/kg)", "biji / unit"], index=0 if src.startswith("Data") else 1, key="u" + src)
     raw = None
@@ -454,7 +456,7 @@ df = None; errs, warns = [], []
 if raw is not None: df, errs, warns = normalize(raw)
 if df is None:
     for e in errs: st.error(e)
-    if raw is None: st.info("Pilih atau unggah data di panel **Sumber data & tema warna** (sidebar).")
+    if raw is None: st.info("Pilih atau unggah data lewat tombol **Pengaturan** di kanan atas.")
     st.stop()
 for w in warns: st.warning(w)
 f = FAKTOR if unit.startswith("kg") else 1.0; uni = "kg" if unit.startswith("kg") else "unit"; ubj = "biji" if uni == "kg" else "unit"
@@ -480,7 +482,7 @@ top2 = list(top_all.index[:2]) if top_all.sum() > 0 else []
 mach_first = bool(top2) and set(top2) <= {"KTC", "K-", "UC"}
 causes = causes_now()
 
-st.sidebar.markdown(f'<div class="sb-foot"><b>{len(df)}</b> bulan data ({df.Periode.iloc[0]} – {df.Periode.iloc[-1]})<br>Fase I: <b>{int((df.Fase == 1).sum())}</b> bulan · Fase II: <b>{len(n2)}</b> bulan<br>PT Surabaya Wire · paku L10</div>', unsafe_allow_html=True)
+pop.markdown(f'<div class="cap" style="margin-top:8px"><b>{len(df)}</b> bulan data ({df.Periode.iloc[0]} – {df.Periode.iloc[-1]})<br>Fase I: <b>{int((df.Fase == 1).sum())}</b> bulan · Fase II: <b>{len(n2)}</b> bulan<br>PT Surabaya Wire · paku L10</div>', unsafe_allow_html=True)
 
 if page == P_SUM:
     with st.container(key="hdr"):
@@ -642,7 +644,7 @@ else:
 
     sec("B. Cara penggunaan", "menu utama ada di kanan atas")
     H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + "".join(card(f'<span class="no">LANGKAH {i}</span><br>{t}', p, "step") for i, (t, p) in enumerate([
-        ("Siapkan data", "Data paku L10 sudah termuat. Untuk memakai data lain, buka panel Sumber data & tema warna di sidebar kiri."),
+        ("Siapkan data", "Data paku L10 sudah termuat. Untuk memakai data lain, klik tombol Pengaturan di kanan atas."),
         ("Buka Monitoring Kualitas", "Klik menu Monitoring Kualitas di kanan atas. Pilih tahun dan bulan di bagian atas, lalu baca status, grafik MP Chart, DPMO, dan level sigma."),
         ("Buka Analisis & Evaluasi", "Klik menu Analisis & Evaluasi di kanan atas. Lihat diagram fishbone dan rekomendasi perbaikan."),
         ("Tindak lanjuti", "Bahas rekomendasi bersama QC dan bagian produksi, lalu pantau lagi hasilnya bulan berikutnya.")], 1)) + "</div>")
@@ -656,8 +658,8 @@ else:
     with st.expander("Format data untuk unggah Excel/CSV atau input manual"):
         H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">' + "".join(card(t, p) for t, p in [
             ("Data bawaan", f"Data produksi dan cacat paku L10 ({len(df)} bulan) sudah termuat otomatis. Satuan kg dikonversi ke biji (164,2 biji per kg)."),
-            ("Unggah Excel / CSV", "Buka Sumber data & tema warna, pilih Upload Excel / CSV. Kolom yang dibutuhkan: Periode, Produksi, KTC, K-, UC, BC, dan Fase (1 atau 2, opsional)."),
-            ("Input manual", "Pilih Input manual, lalu isi tabel langsung di sidebar. Fase I minimal berisi 6 bulan data.")]) + "</div>")
+            ("Unggah Excel / CSV", "Buka Pengaturan, pilih Upload Excel / CSV. Kolom yang dibutuhkan: Periode, Produksi, KTC, K-, UC, BC, dan Fase (1 atau 2, opsional)."),
+            ("Input manual", "Pilih Input manual, lalu isi tabel yang muncul. Fase I minimal berisi 6 bulan data.")]) + "</div>")
     with st.expander("Penjelasan Fase I, Fase II, dan ukuran sampel"):
         H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + "".join(card(t, p) for t, p in [
             ("Fase I dan Fase II", f"Fase I ({int((df.Fase == 1).sum())} bulan pertama) dipakai untuk menentukan batas wajar; {len(M['removed'])} bulan yang tidak wajar disisihkan dulu. Fase II ({len(n2)} bulan terakhir) lalu dicek dengan batas tersebut."),
