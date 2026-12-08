@@ -509,7 +509,7 @@ pop.markdown(f'<div class="cap" style="margin-top:8px"><b>{len(df)}</b> bulan da
 if page == P_SUM:
     with st.container(key="hdr"):
         h = st.columns([3.2, .8, 1, 1.15, .6], vertical_alignment="bottom")
-        h[0].markdown('<div class="ht">Monitoring Kualitas</div><div class="hs">Status kendali, grafik MP Chart, DPMO, dan level sigma paku L10</div>', unsafe_allow_html=True)
+        h[0].markdown('<div class="ht">Monitoring Kualitas</div><div class="hs">Grafik MP Chart, DPMO, dan level sigma paku L10</div>', unsafe_allow_html=True)
         yr = h[1].selectbox("Tahun", years, **wk("f_yr", DEF["f_yr"]))
         mo = h[2].selectbox("Bulan", range(12), format_func=lambda i: MON[i], **wk("f_mo", DEF["f_mo"]))
         rng = h[3].selectbox("Rentang grafik", ["Seluruh periode", "Tahun terpilih"], **wk("f_rng", DEF["f_rng"]))
@@ -520,32 +520,15 @@ if page == P_SUM:
     prev = df.loc[i_sel - 1] if i_sel is not None and i_sel > 0 else None
     hist = df.loc[:i_sel].tail(12) if i_sel is not None else df.tail(12)
 
-    # ---- A. 5 kartu KPI (semua dari data)
-    sec("A. Status bulan terpilih", f"{period} dibandingkan dengan bulan sebelumnya")
-    if len(sm):
-        r = sm.iloc[-1]; cs = capability(sm.D.sum(), sm.N.sum()); stt = r.Status
-        sc = GREEN if stt == ST_OK else RED if stt == ST_UP else BLUE
-        prog = min(r.delta / F["BKA"], 3) / 3 * 100
-        k_status = kcard(f"Status kendali · {period}", f'<span style="color:{sc}">{"Terkendali" if stt == ST_OK else stt}</span>', "🛡️", sc,
-                         f'<span class="kd neu">δ̂ = {fm(r.delta / F["BKA"], 2)}× BKA</span>',
-                         f'<div style="height:8px;border-radius:99px;background:#EEF2F6;margin:12px 0 10px;position:relative"><div style="width:{prog:.1f}%;height:100%;border-radius:99px;background:{sc}"></div><div style="position:absolute;left:33.3%;top:-4px;bottom:-4px;width:2px;background:#0F172A" title="BKA"></div></div>', small=True)
-        kp = [kcard("δ̂ bulan ini", f6(r.delta), "📍", BLUE, chg(r.delta, prev.delta if prev is not None else None, prev.Periode if prev is not None else "", True), spark(hist.delta, BLUE)), k_status,
-              kcard("DPMO", fm(cs["dpmo"], 1), "🎯", ORANGE, chg(cs["dpmo"], prev.DPMO if prev is not None else None, prev.Periode if prev is not None else "", True), spark(hist.DPMO, ORANGE)),
-              kcard("Level sigma", f"{fm(cs['sigma'], 2)}σ", "📶", GREEN, chg(cs["sigma"], prev.Sigma if prev is not None else None, prev.Periode if prev is not None else "", False, mode="abs", d=2), spark(hist.Sigma, GREEN))]
-    else:
-        kp = [kcard(t_, "–", ic_, c_, f'<span class="kd neu">tidak ada data {period}</span>') for t_, ic_, c_ in [("δ̂ bulan ini", "📍", BLUE), ("Status kendali", "🛡️", SLATE), ("DPMO", "🎯", ORANGE), ("Level sigma", "📶", GREEN)]]
-    if len(n2): kp.append(kcard("Bulan di atas BKA · Fase II", f"{n2_bad} <span style='font-size:15px;color:#64748B'>dari {len(n2)}</span>", "🚨", RED, f'<span class="kd neu">{n2.Periode.iloc[0]} – {n2.Periode.iloc[-1]}</span>', squares(zip(n2.Periode, n2.Status))))
-    else: kp.append(kcard("Bulan di luar batas", f"{int((df.Status != ST_OK).sum())} <span style='font-size:15px;color:#64748B'>dari {len(df)}</span>", "🚨", RED, "", squares(zip(df.Periode, df.Status))))
-    H('<div class="kgrid">' + "".join(kp) + "</div>")
 
-    sec("B. Grafik kendali mutu (MP Chart)", "satu titik = satu bulan")
+    sec("A. Grafik kendali mutu (MP Chart)", "satu titik = satu bulan")
     st_map = {l: s_ for l, s_ in zip(df.Label, df.Status) if l in M["rem_note"]}
     fig = mp_fig(v.Label, v.delta, F, phase=v.Fase.to_numpy(), sel=sm.Label, st_map=st_map, title="Diagram Multivariat P (MP Chart) · δ̂ per bulan", height=520)
     txt = "Setiap titik = satu bulan. Titik di dalam pita hijau berarti cacat masih wajar; titik merah di atas BKA berarti cacat bulan itu terlalu tinggi." + (f" Di Fase II ada **{n2_bad} dari {len(n2)} bulan** seperti itu." if len(n2) else "")
     st.plotly_chart(fig, width="stretch", theme=None)
     H(f'<div class="ez"><b class="lb">Cara membaca:</b> {bold(txt)}</div>')
 
-    sec("C. Kapabilitas proses: DPMO dan level sigma", "makin kecil DPMO dan makin tinggi sigma, makin baik")
+    sec("B. Kapabilitas proses: DPMO dan level sigma", "makin kecil DPMO dan makin tinggi sigma, makin baik")
     c1, c2 = st.columns([1.7, 1])
     with c1:
         colr = np.where(v.index.isin(sm.index), AMBER, np.where(v.Fase == 2, ORANGE, TEAL))
@@ -567,7 +550,7 @@ if page == P_SUM:
 
     H('<div class="ez"><b class="lb">Cara membaca:</b> Batang hijau toska = Fase I, oranye = Fase II, kuning = bulan terpilih. Garis putus-putus adalah batas level sigma (Tabel 2.1).</div>')
 
-    sec("D. Temuan utama", "dihitung otomatis dari data")
+    sec("C. Temuan utama", "dihitung otomatis dari data")
     # ---- Key insights (bahasa awam, dihitung dari data)
     it = []
     if len(sm):
@@ -581,7 +564,7 @@ if page == P_SUM:
     if mach_first: it.append(ins("Prioritas", TEAL, bold("Prioritas perbaikan: **mesin dan operator** (lihat menu Analisis & Evaluasi).")))
     H('<div class="igrid">' + "".join(it) + "</div>")
 
-    sec("E. Informasi pendukung", "klik judul untuk membuka")
+    sec("D. Informasi pendukung", "klik judul untuk membuka")
     with st.expander("Tabel per bulan: δ̂, DPMO, dan status kendali"):
         mx = float(v.delta.max()) or 1
         rows = ""
@@ -667,7 +650,7 @@ else:
     sec("B. Cara penggunaan", "menu utama ada di kanan atas")
     H('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + "".join(card(f'<span class="no">LANGKAH {i}</span><br>{t}', p, "step") for i, (t, p) in enumerate([
         ("Siapkan data", "Data paku L10 sudah termuat. Untuk memakai data lain, klik tombol Pengaturan di kanan atas."),
-        ("Buka Monitoring Kualitas", "Klik menu Monitoring Kualitas di kanan atas. Pilih tahun dan bulan di bagian atas, lalu baca status, grafik MP Chart, DPMO, dan level sigma."),
+        ("Buka Monitoring Kualitas", "Klik menu Monitoring Kualitas di kanan atas. Pilih tahun dan bulan di bagian atas, lalu baca grafik MP Chart, DPMO, level sigma, dan temuan utama."),
         ("Buka Analisis & Evaluasi", "Klik menu Analisis & Evaluasi di kanan atas. Lihat diagram fishbone dan rekomendasi perbaikan."),
         ("Tindak lanjuti", "Bahas rekomendasi bersama QC dan bagian produksi, lalu pantau lagi hasilnya bulan berikutnya.")], 1)) + "</div>")
 
